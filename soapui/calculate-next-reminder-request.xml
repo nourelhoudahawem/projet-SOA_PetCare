@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:pet="http://soap.petcare.tn/">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <pet:calculateNextReminder>
+      <pet:vaccinationDate>2026-01-10</pet:vaccinationDate>
+      <pet:validityMonths>12</pet:validityMonths>
+    </pet:calculateNextReminder>
+  </soapenv:Body>
+</soapenv:Envelope>

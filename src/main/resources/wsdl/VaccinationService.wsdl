@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:tns="http://soap.petcare.tn/"
+                  targetNamespace="http://soap.petcare.tn/"
+                  name="VaccinationService">
+    <wsdl:types>
+        <xs:schema targetNamespace="http://soap.petcare.tn/" elementFormDefault="qualified">
+            <xs:element name="calculateNextReminder">
+                <xs:complexType><xs:sequence>
+                    <xs:element name="vaccinationDate" type="xs:string"/>
+                    <xs:element name="validityMonths" type="xs:int"/>
+                </xs:sequence></xs:complexType>
+            </xs:element>
+            <xs:element name="calculateNextReminderResponse">
+                <xs:complexType><xs:sequence>
+                    <xs:element name="nextReminderDate" type="xs:string"/>
+                </xs:sequence></xs:complexType>
+            </xs:element>
+        </xs:schema>
+    </wsdl:types>
+    <wsdl:message name="calculateNextReminder"><wsdl:part name="parameters" element="tns:calculateNextReminder"/></wsdl:message>
+    <wsdl:message name="calculateNextReminderResponse"><wsdl:part name="parameters" element="tns:calculateNextReminderResponse"/></wsdl:message>
+    <wsdl:portType name="VaccinationServicePortType">
+        <wsdl:operation name="calculateNextReminder">
+            <wsdl:input message="tns:calculateNextReminder"/><wsdl:output message="tns:calculateNextReminderResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="VaccinationServiceBinding" type="tns:VaccinationServicePortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="calculateNextReminder">
+            <soap:operation soapAction=""/>
+            <wsdl:input><soap:body use="literal"/></wsdl:input>
+            <wsdl:output><soap:body use="literal"/></wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="VaccinationService">
+        <wsdl:port name="VaccinationServicePort" binding="tns:VaccinationServiceBinding">
+            <soap:address location="http://localhost:8090/petcare/soap/vaccination"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

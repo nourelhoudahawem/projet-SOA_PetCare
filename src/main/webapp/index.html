@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetCare · Clinique vétérinaire</title><link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#">🐾 PetCare</a><span>Gestion de clinique vétérinaire</span><label class="role">Espace <select id="role"><option value="owner">Propriétaire (démo)</option><option value="vet">Vétérinaire</option></select></label></header>
+  <main>
+    <section class="welcome"><div><p class="eyebrow">CLINIQUE VÉTÉRINAIRE</p><h1>Bonjour, bienvenue chez PetCare</h1><p>Les informations de vos animaux, réunies au même endroit.</p></div><label id="owner-filter" class="owner-filter">ID propriétaire de démonstration<input id="owner-id" type="number" min="1" value="1"></label><div class="badge">🐶 🐱</div></section>
+    <nav id="nav" class="nav"></nav>
+    <div id="notice" role="status" class="notice hidden"></div>
+    <section id="view"></section>
+    <section class="soap card"><div><p class="eyebrow">SERVICE SOAP · JAKARTA XML WEB SERVICES</p><h2>Calculer un rappel vaccinal</h2><p>Le calcul est traité par VaccinationService. Format de date : AAAA-MM-JJ.</p></div><form id="soap-form" class="inline-form"><label>Date vaccination<input name="date" type="date" required value="2026-01-10"></label><label>Validité (mois)<input name="months" type="number" min="1" max="60" value="12" required></label><button>Calculer le rappel</button></form><output id="soap-result"></output></section>
+    <section class="card xml"><div><p class="eyebrow">XML · XSD · XPATH</p><h2>Catalogue vétérinaire</h2><p>Catalogue XML validé avec son XSD et interrogé par espèce avec XPath.</p></div><div class="inline-form"><label>Espèce<select id="species"><option>Chat</option><option>Chien</option><option>Lapin</option></select></label><button id="catalog-search">Rechercher les vaccins</button><button class="secondary" id="catalog-check">Valider le XML</button></div><div id="catalog-result"></div></section>
+  </main>
+  <footer>PetCare · Mini-projet Architecture SOA et Services Web · LSI3</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

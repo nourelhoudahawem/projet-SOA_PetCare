@@ -1,0 +1,60 @@
+{
+  "info": {
+    "_postman_id": "3dcae9e1-596e-4f38-a74a-petcare2026",
+    "name": "PetCare REST API",
+    "description": "Parcours REST CRUD de démonstration. Importer la collection, démarrer PetCare, puis lancer les requêtes dans l'ordre. Les IDs créés sont partagés dans les variables de collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8090/petcare/api"},
+    {"key": "ownerId", "value": "1"},
+    {"key": "animalId", "value": "1"},
+    {"key": "appointmentId", "value": "1"},
+    {"key": "vaccinationId", "value": "1"}
+  ],
+  "item": [
+    {
+      "name": "Owners",
+      "item": [
+        {"name":"Lister les propriétaires","request":{"method":"GET","url":"{{baseUrl}}/owners"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));","pm.test('JSON', () => pm.response.to.be.json);"],"type":"text/javascript"}}]},
+        {"name":"Créer un propriétaire","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Nour Ben Salem\",\n  \"phone\": \"+216 22 111 111\",\n  \"email\": \"nour.{{$timestamp}}@example.test\"\n}"},"url":"{{baseUrl}}/owners"},"event":[{"listen":"test","script":{"exec":["pm.test('201 Created', () => pm.response.to.have.status(201));","const data = pm.response.json();","pm.collectionVariables.set('ownerId', data.id);","pm.test('has id', () => pm.expect(data.id).to.exist);"],"type":"text/javascript"}}]},
+        {"name":"Lire le propriétaire créé","request":{"method":"GET","url":"{{baseUrl}}/owners/{{ownerId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]},
+        {"name":"Modifier le propriétaire","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Nour Ben Salem (modifié)\",\n  \"phone\": \"+216 22 111 112\",\n  \"email\": \"nour.updated@example.test\"\n}"},"url":"{{baseUrl}}/owners/{{ownerId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]},
+        {"name":"Propriétaire absent (404)","request":{"method":"GET","url":"{{baseUrl}}/owners/999999"},"event":[{"listen":"test","script":{"exec":["pm.test('404 Not Found', () => pm.response.to.have.status(404));"],"type":"text/javascript"}}]}
+      ]
+    },
+    {
+      "name": "Animals",
+      "item": [
+        {"name":"Lister les animaux du propriétaire","request":{"method":"GET","url":"{{baseUrl}}/animals?ownerId={{ownerId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]},
+        {"name":"Créer un animal","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Moka\",\n  \"species\": \"Chat\",\n  \"age\": 2,\n  \"owner\": { \"id\": {{ownerId}} }\n}"},"url":"{{baseUrl}}/animals"},"event":[{"listen":"test","script":{"exec":["pm.test('201 Created', () => pm.response.to.have.status(201));","const data = pm.response.json();","pm.collectionVariables.set('animalId', data.id);"],"type":"text/javascript"}}]},
+        {"name":"Lire l'animal créé","request":{"method":"GET","url":"{{baseUrl}}/animals/{{animalId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]},
+        {"name":"Modifier l'animal","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Moka\",\n  \"species\": \"Chat\",\n  \"age\": 3,\n  \"owner\": { \"id\": {{ownerId}} }\n}"},"url":"{{baseUrl}}/animals/{{animalId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]}
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {"name":"Créer une demande (PENDING)","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"animal\": { \"id\": {{animalId}} },\n  \"appointmentDate\": \"2027-01-12T10:00:00\",\n  \"reason\": \"Visite de contrôle\"\n}"},"url":"{{baseUrl}}/appointments"},"event":[{"listen":"test","script":{"exec":["pm.test('201 Created', () => pm.response.to.have.status(201));","const data = pm.response.json();","pm.collectionVariables.set('appointmentId', data.id);","pm.test('initial status PENDING', () => pm.expect(data.status).to.eql('PENDING'));"],"type":"text/javascript"}}]},
+        {"name":"Lire le rendez-vous créé","request":{"method":"GET","url":"{{baseUrl}}/appointments/{{appointmentId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]},
+        {"name":"Vétérinaire confirme le rendez-vous","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"animal\": { \"id\": {{animalId}} },\n  \"appointmentDate\": \"2027-01-12T10:00:00\",\n  \"reason\": \"Visite de contrôle\",\n  \"status\": \"CONFIRMED\"\n}"},"url":"{{baseUrl}}/appointments/{{appointmentId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));","pm.test('confirmed', () => pm.expect(pm.response.json().status).to.eql('CONFIRMED'));"],"type":"text/javascript"}}]},
+        {"name":"Lister les rendez-vous du propriétaire","request":{"method":"GET","url":"{{baseUrl}}/appointments?ownerId={{ownerId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]}
+      ]
+    },
+    {
+      "name": "Vaccinations et XML",
+      "item": [
+        {"name":"Ajouter une vaccination","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"animal\": { \"id\": {{animalId}} },\n  \"vaccineName\": \"Vaccin antirabique\",\n  \"vaccinationDate\": \"2026-12-04\"\n}"},"url":"{{baseUrl}}/vaccinations"},"event":[{"listen":"test","script":{"exec":["pm.test('201 Created', () => pm.response.to.have.status(201));","const data = pm.response.json();","pm.collectionVariables.set('vaccinationId', data.id);"],"type":"text/javascript"}}]},
+        {"name":"Lire la vaccination créée","request":{"method":"GET","url":"{{baseUrl}}/vaccinations/{{vaccinationId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]},
+        {"name":"Modifier la vaccination","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"animal\": { \"id\": {{animalId}} },\n  \"vaccineName\": \"Vaccin antirabique (controle)\",\n  \"vaccinationDate\": \"2026-12-04\"\n}"},"url":"{{baseUrl}}/vaccinations/{{vaccinationId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]},
+        {"name":"Historique vaccinal du propriétaire","request":{"method":"GET","url":"{{baseUrl}}/vaccinations?ownerId={{ownerId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]},
+        {"name":"Supprimer la vaccination créée","request":{"method":"DELETE","url":"{{baseUrl}}/vaccinations/{{vaccinationId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('204 No Content', () => pm.response.to.have.status(204));"],"type":"text/javascript"}}]},
+        {"name":"Supprimer le rendez-vous créé","request":{"method":"DELETE","url":"{{baseUrl}}/appointments/{{appointmentId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('204 No Content', () => pm.response.to.have.status(204));"],"type":"text/javascript"}}]},
+        {"name":"Supprimer l'animal créé","request":{"method":"DELETE","url":"{{baseUrl}}/animals/{{animalId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('204 No Content', () => pm.response.to.have.status(204));"],"type":"text/javascript"}}]},
+        {"name":"Supprimer le propriétaire créé","request":{"method":"DELETE","url":"{{baseUrl}}/owners/{{ownerId}}"},"event":[{"listen":"test","script":{"exec":["pm.test('204 No Content', () => pm.response.to.have.status(204));"],"type":"text/javascript"}}]},
+        {"name":"Valider le catalogue XML avec XSD","request":{"method":"GET","url":"{{baseUrl}}/catalog/validate"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]},
+        {"name":"Chercher les vaccins pour Chat (XPath)","request":{"method":"GET","url":"{{baseUrl}}/catalog/vaccines?species=Chat"},"event":[{"listen":"test","script":{"exec":["pm.test('200 OK', () => pm.response.to.have.status(200));"],"type":"text/javascript"}}]}
+      ]
+    }
+  ]
+}

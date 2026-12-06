@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="veterinary-catalog.xsd">
+    <vaccine><name>Vaccin trivalent félin</name><species>Chat</species><validityMonths>12</validityMonths><description>Protection courante du chat.</description></vaccine>
+    <vaccine><name>Vaccin antirabique</name><species>Chien</species><validityMonths>12</validityMonths><description>Vaccination contre la rage.</description></vaccine>
+    <vaccine><name>Vaccin myxomatose</name><species>Lapin</species><validityMonths>6</validityMonths><description>Protection du lapin.</description></vaccine>
+    <care><name>Contrôle annuel</name><species>Chien</species><description>Examen préventif général.</description></care>
+</catalog>
